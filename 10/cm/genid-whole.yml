@@ -5,16 +5,10 @@ metadata:
 spec:
   containers:
   - name: fakeid
-    image: ggbun2/genid:env
+    image: smlinux/genid:env
     envFrom:
     - configMapRef:
         name: myconfigmap
-    env:
-    - name: INTERVAL
-      valueFrom:
-        configMapKeyRef:
-          name: myconfigmap
-          key: INTERVAL
     volumeMounts:
     - name: html
       mountPath: /webdata
